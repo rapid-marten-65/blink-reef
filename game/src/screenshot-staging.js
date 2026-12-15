@@ -1,4 +1,4 @@
-// Screenshot staging: ?shot=cover|blink|levels|hard loads the game
+// Screenshot staging: ?shot=cover|blink|turtle|hard loads the game
 // into a real, representative moment (found markers up, combo live,
 // sonar mid-blink, hint pulsing) with the clock frozen, so the four
 // entry screenshots are honest renders of actual play states.
@@ -17,8 +17,12 @@ export function stagingPreset() {
       magnifier: { x: 394, y: 194 },
       message: 'SONAR BLINK — what changed flickers!',
     },
-    // The reef map with stars earned so far.
-    levels: { screen: 'levels', stars: [3, 2, 2, 1, 0, 0] },
+    // Turtle Cove mid-hunt: a second hero and palette in real play,
+    // 4 found and 7 still hiding for the viewer to spot.
+    turtle: {
+      screen: 'play', levelIndex: 2, foundCount: 4, combo: 2, score: 470, timeLeft: 168,
+      message: 'Turtle Cove — 7 differences still hiding',
+    },
     // Abyss Crown endgame: 11 of 12, hint pulse on the last one.
     hard: {
       screen: 'play', levelIndex: 5, foundCount: 11, combo: 6, score: 1680, timeLeft: 47,
