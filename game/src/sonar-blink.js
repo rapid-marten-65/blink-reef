@@ -39,13 +39,26 @@ export function sonarFindBonus(sonar) {
   sonar.energy = Math.min(SONAR_MAX, sonar.energy + SONAR_FIND_BONUS);
 }
 
-// Sweep line + cyan wash drawn over a panel while blink is active, so
-// a screenshot of the mechanic reads instantly.
+// Sweep line, expanding sonar rings + cyan wash drawn over a panel
+// while blink is active, so the mechanic reads at a glance — in play
+// and in a still screenshot alike.
 export function drawSonarSweep(ctx, x, y, w, h, t, phase) {
   ctx.save();
   ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  ctx.fillStyle = phase === 1 ? 'rgba(55,242,226,0.13)' : 'rgba(55,242,226,0.05)';
+  ctx.fillStyle = phase === 1 ? 'rgba(55,242,226,0.16)' : 'rgba(55,242,226,0.06)';
   ctx.fillRect(x, y, w, h);
+  // Sonar rings pulsing out from the panel centre.
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  for (let i = 0; i < 3; i++) {
+    const r = ((t * 190 + i * 150) % 450) + 30;
+    const fade = Math.max(0, 1 - r / 480);
+    ctx.strokeStyle = `rgba(140,255,244,${(0.55 * fade).toFixed(3)})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(190,255,248,0.9)';
+  ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
   const sweepX = x + ((t * 340) % (w + 160)) - 80;
   const grad = ctx.createLinearGradient(sweepX - 70, 0, sweepX + 70, 0);
   grad.addColorStop(0, 'rgba(55,242,226,0)');
